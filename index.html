@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1016">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Extraits">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="icon" href="icones/icone-192.png">
+<title>Studio Extraits</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="marque">Studio <b>Extraits</b></div><div id="projet-courant"></div></header>
+
+<div id="tache" class="tache cache"><div class="tache-texte"></div><div class="barre"><div></div></div></div>
+<div id="toast" class="cache"></div>
+
+<main>
+<!-- PROJETS -->
+<section id="v-projets" class="vue">
+  <div class="carte">
+    <h2>Nouveau projet</h2>
+    <p class="aide">Pour une vidéo courte (2 à 3 minutes maximum). Pour le freestyle de 20 minutes, utilise l'appli de l'ordinateur.</p>
+    <form id="f-nouveau">
+      <label>Nom <input name="nom" required placeholder="Session live – Œuvre d'art"></label>
+      <label>Type de contenu <select name="type" class="liste-modeles"></select></label>
+      <label>Vidéo <input type="file" name="video" accept="video/*" required></label>
+      <label>Son master <small>(facultatif)</small> <input type="file" name="audio" accept="audio/*,video/*"></label>
+      <label>Paroles <small>(une ligne = une phrase, ligne vide = nouveau couplet)</small>
+        <textarea name="paroles" rows="8" placeholder="Colle tes paroles ici"></textarea></label>
+      <button class="principal">Créer le projet</button>
+    </form>
+  </div>
+  <div class="carte"><h2>Mes projets</h2><ul id="liste-projets" class="liste"></ul></div>
+</section>
+
+<!-- PAROLES -->
+<section id="v-paroles" class="vue">
+  <div class="carte">
+    <h2>Paroles</h2>
+    <textarea id="paroles" rows="14"></textarea>
+    <div class="actions">
+      <button id="b-lt">Vérifier l'orthographe</button>
+      <button id="b-copier-corr">Demander à Claude</button>
+    </div>
+    <details><summary>Coller la réponse de Claude</summary>
+      <textarea id="colle-corr" rows="4"></textarea><button id="b-colle-corr">Lire la réponse</button></details>
+    <ul id="corrections" class="liste"></ul>
+  </div>
+  <div class="carte" id="carte-synchro"></div>
+  <div class="carte">
+    <h2>Caler les paroles</h2>
+    <p class="aide">Whisper écoute ta voix sur le téléphone. Le premier lancement télécharge le modèle (environ 80 à 250 Mo selon le réglage), en wifi de préférence.</p>
+    <button id="b-caler" class="principal large">Caler les paroles sur le son</button>
+  </div>
+</section>
+
+<!-- CALAGE -->
+<section id="v-calage" class="vue">
+  <div class="collant">
+    <div class="video-boite">
+      <video id="lecteur" playsinline muted preload="metadata"></video>
+      <div id="sur-lecteur" class="sur-video"></div>
+    </div>
+    <div class="commandes">
+      <button id="b-lire">▶</button>
+      <input id="tl" type="range" min="0" max="1" step="0.01" value="0">
+      <span id="tl-temps" class="aide">0:00</span>
+    </div>
+    <div class="actions serre">
+      <button data-nudge="-0.1">−0,1</button><button data-nudge="-0.03">−0,03</button>
+      <button data-nudge="0.03">+0,03</button><button data-nudge="0.1">+0,1</button>
+      <button id="b-ici" class="principal">Caler ici</button>
+    </div>
+    <div id="mot-choisi" class="aide">Touche un mot pour l'écouter. Pendant la lecture, « Caler ici » place le mot sélectionné puis passe au suivant.</div>
+  </div>
+  <div id="mots" class="carte"></div>
+</section>
+
+<!-- EXTRAITS -->
+<section id="v-extraits" class="vue">
+  <div class="carte compact">
+    <div class="actions">
+      <button id="b-proposer" class="principal">Proposer des extraits</button>
+      <button id="b-copier-acc">Accroches : demander à Claude</button>
+    </div>
+    <details><summary>Coller la réponse de Claude</summary>
+      <textarea id="colle-acc" rows="4"></textarea><button id="b-colle-acc">Lire</button></details>
+  </div>
+  <div id="zone-rendu" class="cache">
+    <canvas id="canvas"></canvas>
+    <p id="titre-rendu" class="aide"></p>
+  </div>
+  <div id="cartes-extraits"></div>
+</section>
+
+<!-- MODELES -->
+<section id="v-modeles" class="vue">
+  <div class="carte">
+    <div class="entete-ligne"><h2>Modèle</h2><select id="mod-choix" class="liste-modeles"></select></div>
+    <canvas id="mod-apercu"></canvas>
+    <form id="f-modele"></form>
+    <div class="actions">
+      <button id="b-mod-sauver" class="principal">Enregistrer</button>
+      <button id="b-mod-copie">Enregistrer sous…</button>
+      <button id="b-mod-exporter">Partager (.json)</button>
+      <label class="bouton">Importer (.json)<input id="in-mod-import" type="file" accept=".json,application/json" hidden></label>
+      <button id="b-mod-suppr" class="danger">Supprimer</button>
+    </div>
+    <p class="aide">Les modèles ont le même format que ceux de l'appli de l'ordinateur : tu peux les échanger dans les deux sens.</p>
+  </div>
+  <div class="carte">
+    <h2>Réglages</h2>
+    <label>Modèle Whisper
+      <select id="r-whisper">
+        <option value="onnx-community/whisper-tiny_timestamped">tiny (rapide, moins précis, ~80 Mo)</option>
+        <option value="onnx-community/whisper-base_timestamped">base (conseillé, ~150 Mo)</option>
+      </select></label>
+    <label>Qualité d'export
+      <select id="r-qualite"><option value="1080">1080p (conseillé)</option><option value="720">720p (plus léger)</option></select></label>
+    <label>Profil artiste (pour les accroches ; reste uniquement sur ton téléphone)<textarea id="r-profil" rows="5"></textarea></label>
+    <button id="b-reglages">Enregistrer les réglages</button>
+  </div>
+</section>
+</main>
+
+<nav id="nav">
+  <button data-vue="projets">Projets</button>
+  <button data-vue="paroles" class="besoin-projet">Paroles</button>
+  <button data-vue="calage" class="besoin-projet">Calage</button>
+  <button data-vue="extraits" class="besoin-projet">Extraits</button>
+  <button data-vue="modeles">Modèles</button>
+</nav>
+
+<video id="rendu-video" playsinline preload="auto" class="hors-ecran"></video>
+<audio id="rendu-audio" preload="auto"></audio>
+<audio id="lecteur-audio" preload="auto"></audio>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
