@@ -1,9 +1,8 @@
 // Service worker : l'appli s'ouvre même hors connexion (les fichiers de l'appli sont gardés en cache).
-const CACHE = "studio-extraits-v1";
+const CACHE = "studio-extraits-v2";
 const FICHIERS = ["./", "index.html", "style.css", "manifest.webmanifest", "js/app.js", "js/analyse.js", "js/rendu.js",
   "js/modeles.js", "js/whisper-worker.js", "icones/icone-192.png", "icones/apple-touch-icon.png",
-  "fonts/MontserratExtraBold.ttf", "fonts/MontserratMedium.ttf", "fonts/InterSemiBold.ttf", "fonts/BebasNeue-Regular.ttf",
-  "fonts/Anton-Regular.ttf", "fonts/CormorantSemiBold.ttf", "fonts/PlayfairBold.ttf", "fonts/CourierPrime-Regular.ttf"];
+  "fonts/montserrat-latin-800-normal.woff2", "fonts/montserrat-latin-500-normal.woff2", "fonts/inter-latin-600-normal.woff2", "fonts/bebas-neue-latin-400-normal.woff2", "fonts/anton-latin-400-normal.woff2", "fonts/cormorant-garamond-latin-600-normal.woff2", "fonts/playfair-display-latin-700-normal.woff2", "fonts/courier-prime-latin-400-normal.woff2"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

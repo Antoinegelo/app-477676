@@ -16,6 +16,10 @@ const etat = {
   reglages: Object.assign({ whisper: "onnx-community/whisper-base_timestamped", qualite: "1080", profil: PROFIL_DEFAUT }, JSON.parse(localStorage.getItem("reglages") || "{}")),
 };
 
+// Toute erreur imprévue s'affiche (utile pour me l'envoyer en capture d'écran)
+window.addEventListener("error", e => toast("Erreur : " + (e.message || e.error), true));
+window.addEventListener("unhandledrejection", e => toast("Erreur : " + (e.reason?.message || e.reason), true));
+
 // ---------- stockage (IndexedDB : projets + fichiers) ----------
 const db = new Promise((ok, ko) => {
   const r = indexedDB.open("studio-extraits", 1);
@@ -67,9 +71,11 @@ function majEntete() {
 }
 
 // ---------- polices ----------
-const css = Object.entries(POLICES).map(([n, f]) => `@font-face{font-family:'${n}';src:url('fonts/${f}')}`).join("\n");
+// Chargées seulement quand on en a besoin (aperçu, export, modèles), pas au démarrage
+const css = Object.entries(POLICES).map(([n, f]) => `@font-face{font-family:'${n}';src:url('fonts/${f}') format('woff2');font-display:swap}`).join("\n");
 document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
-const policesPretes = Promise.all(Object.keys(POLICES).map(n => document.fonts.load(`40px "${n}"`).catch(() => null)));
+let _polices = null;
+const policesPretes = { then: (ok, ko) => (_polices ??= Promise.all(Object.keys(POLICES).map(n => document.fonts.load(`40px "${n}"`).catch(() => null)))).then(ok, ko) };
 
 // ---------- projets ----------
 async function afficherProjets() {

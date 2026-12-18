@@ -120,14 +120,14 @@ export const MODELES_DEFAUT = {
 };
 
 export const POLICES = {
- "Montserrat ExtraBold": "MontserratExtraBold.ttf",
- "Montserrat Medium": "MontserratMedium.ttf",
- "Inter SemiBold": "InterSemiBold.ttf",
- "Bebas Neue": "BebasNeue-Regular.ttf",
- "Anton": "Anton-Regular.ttf",
- "Cormorant SemiBold": "CormorantSemiBold.ttf",
- "Playfair Bold": "PlayfairBold.ttf",
- "Courier Prime": "CourierPrime-Regular.ttf"
+ "Montserrat ExtraBold": "montserrat-latin-800-normal.woff2",
+ "Montserrat Medium": "montserrat-latin-500-normal.woff2",
+ "Inter SemiBold": "inter-latin-600-normal.woff2",
+ "Bebas Neue": "bebas-neue-latin-400-normal.woff2",
+ "Anton": "anton-latin-400-normal.woff2",
+ "Cormorant SemiBold": "cormorant-garamond-latin-600-normal.woff2",
+ "Playfair Bold": "playfair-display-latin-700-normal.woff2",
+ "Courier Prime": "courier-prime-latin-400-normal.woff2"
 };
 
 export const FORMATS = { "9:16": [1080, 1920], "4:5": [1080, 1350], "1:1": [1080, 1080], "4:3": [1440, 1080], "16:9": [1920, 1080] };
